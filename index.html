@@ -1,28 +1,112 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nehemiah Yusuf - Full-Stack Developer & Designer</title>
-    <meta name="description" content="Full-stack developer specializing in React, Django, Flutter, and UI/UX design. Building beautiful, performant web and mobile applications." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Prevent theme flash before React mounts -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("nehemiah-portfolio-theme");
+          var theme = stored === "light" || stored === "dark" ? stored : "dark";
+          document.documentElement.classList.remove("light", "dark");
+          document.documentElement.classList.add(theme);
+          document.documentElement.style.colorScheme = theme;
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Primary SEO -->
+    <title>Nehemiah Yusuf — Team Lead &amp; Applied AI Product Engineer</title>
+    <meta
+      name="description"
+      content="Portfolio of Nehemiah Yusuf — Team Lead & Applied AI Product Engineer specializing in React Native, React/Next.js, Python/FastAPI, fintech platforms, and production computer vision systems."
+    />
+    <meta
+      name="keywords"
+      content="Nehemiah Yusuf, Applied AI Product Engineer, Team Lead, React Native Engineer, React Next.js Developer, Python FastAPI, Fintech Software Engineer, Computer Vision Engineer, Remote Software Engineer"
+    />
     <meta name="author" content="Nehemiah Yusuf" />
-    <meta name="keywords" content="full-stack developer, React, Django, Flutter, UI/UX, web development, mobile development" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://nehemiahyusuf.vercel.app/" />
 
-    <meta property="og:title" content="Your Name - Full-Stack Developer & Designer" />
-    <meta property="og:description" content="Full-stack developer specializing in React, Django, Flutter, and UI/UX design." />
+    <!-- Open Graph / LinkedIn / Social Previews -->
     <meta property="og:type" content="website" />
-    
+    <meta property="og:site_name" content="Nehemiah Yusuf" />
+    <meta property="og:url" content="https://nehemiahyusuf.vercel.app/" />
+    <meta
+      property="og:title"
+      content="Nehemiah Yusuf — Team Lead &amp; Applied AI Product Engineer"
+    />
+    <meta
+      property="og:description"
+      content="Shipping production web, mobile, fintech, and applied AI systems end-to-end with React Native, React/Next.js, and Python/FastAPI."
+    />
+    <meta property="og:locale" content="en_US" />
 
+    <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Nehemiah Yusf - Full-Stack Developer" />
-    <meta name="twitter:description" content="Building beautiful, performant web and mobile applications" />
-    
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  </head>
+    <meta
+      name="twitter:title"
+      content="Nehemiah Yusuf — Team Lead &amp; Applied AI Product Engineer"
+    />
+    <meta
+      name="twitter:description"
+      content="Team Lead & Applied AI Product Engineer shipping React Native, React/Next.js, and Python/FastAPI systems."
+    />
 
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#070B14" />
+
+    <!-- Fonts: Plus Jakarta Sans + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- JSON-LD Structured Data (Person Schema) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Nehemiah Yusuf",
+        "alternateName": "Nehemiah Yusuf Chiwar",
+        "url": "https://nehemiahyusuf.vercel.app",
+        "email": "mailto:nehechiwar@gmail.com",
+        "jobTitle": "Team Lead & Applied AI Product Engineer",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "ProptiBaank",
+          "url": "https://proptibaank.com"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Air Force Institute of Technology, Kaduna"
+        },
+        "knowsAbout": [
+          "React Native",
+          "React",
+          "Next.js",
+          "TypeScript",
+          "Python",
+          "FastAPI",
+          "Flutter",
+          "PostgreSQL",
+          "Machine Learning",
+          "Computer Vision",
+          "Fintech Software Architecture"
+        ],
+        "sameAs": [
+          "https://github.com/nchiwar",
+          "https://linkedin.com/in/nehemiah-yusuf"
+        ]
+      }
+    </script>
+  </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>

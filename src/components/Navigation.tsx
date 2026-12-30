@@ -1,104 +1,169 @@
 import { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { NavLink, Link, useLocation } from "react-router-dom";
+import { Menu, X, Sun, Moon, ArrowUpRight } from "lucide-react";
+import { useTheme } from "@/hooks/useTheme";
+import { SITE_CONFIG } from "@/data/projects";
+import logoImg from "@/assets/images/logo.png";
 
-const Navigation = () => {
+const NAV_LINKS = [
+  { label: "Overview", to: "/", index: "01" },
+  { label: "Work", to: "/work", index: "02" },
+  { label: "About", to: "/about", index: "03" },
+  { label: "Contact", to: "/contact", index: "04" },
+];
+
+export function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { theme, toggleTheme } = useTheme();
+  const location = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 12);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const scrollToSection = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  useEffect(() => {
     setIsMobileMenuOpen(false);
-  };
-
-  const navItems = [
-    { label: 'Home', id: 'home' },
-    { label: 'About', id: 'about' },
-    { label: 'Skills', id: 'skills' },
-    { label: 'Projects', id: 'projects' },
-    { label: 'Contact', id: 'contact' },
-  ];
+  }, [location.pathname]);
 
   return (
-    <nav 
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        isScrolled ? 'bg-background/95 backdrop-blur-md shadow-lg' : 'bg-transparent'
+    <header
+      className={`sticky top-0 z-50 w-full transition-colors duration-200 ${
+        isScrolled || isMobileMenuOpen
+          ? "border-b border-border bg-background/85 backdrop-blur-md"
+          : "border-b border-transparent bg-transparent"
       }`}
     >
-      <div className="container-custom px-6 py-4">
-        <div className="flex items-center justify-between">
-          {/* Logo */}
-          <button 
-            onClick={() => scrollToSection('home')}
-            className="text-2xl font-bold gradient-text hover:scale-105 transition-transform"
-          >
-            &lt;/&gt;
-          </button>
+      <div className="container flex h-16 items-center justify-between">
+        {/* Brand Identity with Logo */}
+        <Link
+          to="/"
+          className="group flex items-center gap-2.5 focus:outline-none"
+          aria-label={`${SITE_CONFIG.name} — Home`}
+        >
+          <span className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-md border border-border-strong bg-[#070B14] transition-colors group-hover:border-primary/70">
+            <img
+              src={logoImg}
+              alt="Nehemiah Yusuf Logo"
+              className="h-full w-full object-contain p-0.5"
+            />
+          </span>
+          <span className="font-sans text-sm font-semibold tracking-tight text-foreground transition-colors group-hover:text-primary">
+            {SITE_CONFIG.name}
+          </span>
+        </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
-            {navItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                className="text-foreground/80 hover:text-primary transition-colors font-mono text-sm"
-              >
-                {item.label}
-              </button>
-            ))}
-            <Button 
-              onClick={() => scrollToSection('contact')}
-              variant="outline"
-              className="border-primary text-primary hover:bg-primary hover:text-primary-foreground"
+        {/* Desktop Navigation */}
+        <nav className="hidden md:flex items-center gap-1" aria-label="Primary Navigation">
+          {NAV_LINKS.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.to === "/"}
+              className={({ isActive }) =>
+                `relative rounded-md px-3.5 py-2 text-sm font-medium transition-colors ${
+                  isActive
+                    ? "text-foreground"
+                    : "text-muted-foreground hover:text-foreground"
+                }`
+              }
             >
-              Resume
-            </Button>
-          </div>
+              {({ isActive }) => (
+                <>
+                  <span>{item.label}</span>
+                  {isActive && (
+                    <span className="absolute inset-x-3.5 -bottom-[13px] h-[2px] rounded-full bg-primary" />
+                  )}
+                </>
+              )}
+            </NavLink>
+          ))}
+        </nav>
 
-          {/* Mobile Menu Button */}
+        {/* Right Controls */}
+        <div className="hidden md:flex items-center gap-2.5">
           <button
-            className="md:hidden text-foreground p-2"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Toggle Menu"
+            type="button"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+            className="flex h-9 w-9 items-center justify-center rounded-md border border-border bg-surface text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground"
           >
-            {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
+
+          <a
+            href={SITE_CONFIG.cvPath}
+            download
+            className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border bg-surface px-3.5 font-mono text-xs font-medium text-foreground transition-colors hover:border-primary/60 hover:text-primary"
+          >
+            <span>CV</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
         </div>
 
-        {/* Mobile Menu */}
-        {isMobileMenuOpen && (
-          <div className="md:hidden mt-4 pb-4 animate-fade-in">
-            <div className="flex flex-col gap-4">
-              {navItems.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => scrollToSection(item.id)}
-                  className="text-foreground/80 hover:text-primary transition-colors font-mono text-left py-2"
-                >
-                  {item.label}
-                </button>
-              ))}
-              <Button 
-                onClick={() => scrollToSection('contact')}
-                variant="outline"
-                className="border-primary text-primary hover:bg-primary hover:text-primary-foreground w-full"
-              >
-                Resume
-              </Button>
-            </div>
-          </div>
-        )}
+        {/* Mobile Controls */}
+        <div className="flex md:hidden items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+            className="flex h-9 w-9 items-center justify-center rounded-md border border-border bg-surface text-muted-foreground"
+          >
+            {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+            aria-label="Toggle Menu"
+            aria-expanded={isMobileMenuOpen}
+            className="flex h-9 w-9 items-center justify-center rounded-md border border-border bg-surface text-foreground"
+          >
+            {isMobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
+        </div>
       </div>
-    </nav>
+
+      {/* Mobile Menu Drawer */}
+      {isMobileMenuOpen && (
+        <div className="border-t border-border bg-background/95 backdrop-blur-md md:hidden animate-fade-in">
+          <nav className="container flex flex-col gap-1 py-4" aria-label="Mobile Navigation">
+            {NAV_LINKS.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === "/"}
+                className={({ isActive }) =>
+                  `flex items-center justify-between rounded-md px-3 py-2.5 text-sm font-medium transition-colors ${
+                    isActive
+                      ? "bg-surface text-primary border border-border"
+                      : "text-muted-foreground hover:bg-surface/60 hover:text-foreground"
+                  }`
+                }
+              >
+                <span>{item.label}</span>
+                <span className="font-mono text-[11px] text-muted-foreground">{item.index}</span>
+              </NavLink>
+            ))}
+
+            <div className="mt-3 pt-3 border-t border-border">
+              <a
+                href={SITE_CONFIG.cvPath}
+                download
+                className="flex w-full items-center justify-center gap-2 rounded-md border border-border bg-surface px-4 py-2.5 font-mono text-xs font-medium text-foreground transition-colors hover:border-primary/60 hover:text-primary"
+              >
+                <span>Download CV</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </nav>
+        </div>
+      )}
+    </header>
   );
-};
+}
 
 export default Navigation;
